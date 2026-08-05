@@ -39,5 +39,17 @@ jobs:
       run: |
         git config --global user.name 'github-actions[bot]'
         git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+        
+        # 1. Pull the absolute latest code first to avoid conflicts
+        git pull origin main
+        
+        # 2. Add the tracking file
         git add seen_urls.txt
-        git diff --quiet && git diff --staged --quiet || (git commit -m "Automated update: update seen URLs" && git pull --rebase origin main && git push)
+        
+        # 3. Safely check if there are changes before committing
+        if [ -n "$(git status --porcelain)" ]; then
+          git commit -m "Automated update: update seen URLs"
+          git push
+        else
+          echo "No new URLs found. Nothing to commit!"
+        fi
