@@ -30,7 +30,7 @@ jobs:
     - name: Run Monitor Script
       env:
         NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-      run: python scholarship_monitor.py
+      run: python fellowships_monitor.py
 
     - name: Commit and Push Updated Seen URLs
       run: |
