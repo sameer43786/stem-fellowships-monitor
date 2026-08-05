@@ -45,6 +45,17 @@ def save_seen_url(url):
 
 seen_urls = load_seen_urls()
 
+def is_valid_opportunity(text):
+    """
+    Checks if a given text contains both funding and STEM keywords.
+    Returns True if valid, False otherwise.
+    """
+    text_lower = text.lower()
+    has_funding = any(kw in text_lower for kw in REQUIRED_KEYWORDS)
+    has_stem = any(kw in text_lower for kw in STEM_KEYWORDS)
+    
+    return has_funding and has_stem
+
 def send_push_alert(opportunities):
     if not opportunities:
         return
@@ -73,10 +84,9 @@ def search_web_for_opportunities():
                 for result in results:
                     url = result.get('href')
                     if url and url not in seen_urls:
-                        snippet = result.get('body', '').lower()
-                        has_funding = any(kw in snippet for kw in REQUIRED_KEYWORDS)
-                        has_stem = any(kw in snippet for kw in STEM_KEYWORDS)
-                        if has_funding and has_stem:
+                        snippet = result.get('body', '')
+                        # Now using the QA-testable function
+                        if is_valid_opportunity(snippet):
                             new_opportunities.append({'title': result.get('title'), 'url': url})
                             seen_urls.add(url)
                             save_seen_url(url)
@@ -87,8 +97,9 @@ def scrape_specific_portals():
     for url in TARGET_URLS:
         try:
             response = requests.get(url, timeout=10)
-            page_text = response.text.lower()
-            if any(kw in page_text for kw in REQUIRED_KEYWORDS) and url not in seen_urls:
+            page_text = response.text
+            # Now using the QA-testable function
+            if is_valid_opportunity(page_text) and url not in seen_urls:
                 new_opportunities.append({'title': f"Portal Update: {url}", 'url': url})
                 seen_urls.add(url)
                 save_seen_url(url)
