@@ -13,6 +13,11 @@ An automated web scraper and search bot designed to monitor global academic port
 * **Mobile Push Alerts:** Uses `ntfy` for instant push notifications to mobile devices upon finding new matches.
 * **Serverless Execution:** Completely autonomous—runs weekly using GitHub Actions cron schedules with zero hosting costs.
 
+  ### 🚀 New Features Added
+
+* **Continuous Integration (CI) & Automated Testing:** Integrated a robust CI pipeline using GitHub Actions and `pytest`. Before any web scraping occurs, the code must pass a suite of automated unit tests validating the core keyword-extraction logic. If a test fails, the pipeline intentionally halts to protect the production environment, ensuring high code reliability and automated Quality Assurance (QA).
+* **Modular Software Architecture:** Refactored the core data-validation logic into a standalone, strictly testable Python function (`is_valid_opportunity`). This separation of concerns adheres to software engineering best practices and makes the codebase highly maintainable.
+
 ## 🛠 Tech Stack
 
 * **Language:** Python
